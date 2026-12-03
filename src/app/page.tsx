@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { sql as dsql } from "drizzle-orm";
 import UnwrapForm from "@/components/landing/UnwrapForm";
@@ -43,6 +44,7 @@ export default function Home() {
 }
 
 async function Counter() {
+  await connection(); // live count per request, not frozen at build time
   const [{ n }] = await db.select({ n: dsql<number>`count(*)::int` }).from(schema.wraps).where(dsql`${schema.wraps.year} = ${YEAR} and ${schema.wraps.status} = 'ready'`);
   if (n < 10) return <p className="text-muted text-sm h-5">Be one of the first devs wrapped.</p>;
   return <p className="text-muted text-sm h-5"><b className="text-paper">{n.toLocaleString("en-US")}</b> devs wrapped so far.</p>;
