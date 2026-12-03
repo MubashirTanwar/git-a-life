@@ -32,9 +32,11 @@ create temp table o (like optouts) on commit drop;
 \copy o from '$tmp/optouts.csv' with (format csv)
 insert into optouts select * from o on conflict (login_lc) do nothing;
 -- newer local computations win; never overwrite a prod row that is more recent
+-- referrals are earned in production only: new rows start at 0
+update w set referrals = 0, ref_by = null;
 insert into wraps ($(cols wraps)) select $(cols wraps) from w
   where not exists (select 1 from optouts x where x.login_lc = w.login_lc)
-  on conflict (login_lc, year) do update set $(set_list wraps "'login_lc','year'")
+  on conflict (login_lc, year) do update set $(set_list wraps "'login_lc','year','referrals','ref_by'")
   where wraps.computed_at is null or excluded.computed_at > wraps.computed_at;
 delete from wraps using optouts where wraps.login_lc = optouts.login_lc;
 commit;
