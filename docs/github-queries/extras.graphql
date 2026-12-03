@@ -1,0 +1,13 @@
+query Extras($login: String!, $prsMerged: String!, $prsOpened: String!, $issuesClosed: String!, $reviewed: String!) {
+  rateLimit { cost remaining }
+  merged: search(type: ISSUE, query: $prsMerged, first: 0) { issueCount }
+  opened: search(type: ISSUE, query: $prsOpened, first: 0) { issueCount }
+  issuesClosed: search(type: ISSUE, query: $issuesClosed, first: 0) { issueCount }
+  reviewed: search(type: ISSUE, query: $reviewed, first: 0) { issueCount }
+  user(login: $login) {
+    repositories(first: 10, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, orderBy: {field: STARGAZERS, direction: DESC}) {
+      nodes { name stargazerCount
+        stargazers(first: 100, orderBy: {field: STARRED_AT, direction: DESC}) { edges { starredAt } pageInfo { hasNextPage endCursor } } }
+    }
+  }
+}

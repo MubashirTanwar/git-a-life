@@ -1,0 +1,21 @@
+/** 16 archetypes from 4 axes: Daylight/Nocturnal, Builder/Maintainer, Specialist/Polyglot, sOlo/Team. */
+export const ARCHETYPES: Record<string, { name: string; flatter: string; roast: string; color: string }> = {
+  DBSO: { name: "The Indie Hacker", flatter: "Ships alone, before dinner.", roast: "Your landing page has a waitlist of three. Two are you.", color: "#D7FF3A" },
+  DBST: { name: "The Startup CTO", flatter: "Builds fast, with a crew.", roast: "“We’ll fix it post-launch.” It’s been nine months.", color: "#FF6A1F" },
+  DBPO: { name: "The Side-Project Collector", flatter: "Curious about everything.", roast: "Each repo a beautiful idea. Each abandoned like a gym membership.", color: "#FF5FA2" },
+  DBPT: { name: "The Hackathon Captain", flatter: "Leads in any language.", roast: "Your architecture diagram is a napkin. A good napkin.", color: "#2BD96B" },
+  DMSO: { name: "The Lighthouse Keeper", flatter: "Keeps one thing alive, beautifully.", roast: "You and that repo have a codependent relationship.", color: "#7FB4FF" },
+  DMST: { name: "The Senior Engineer™", flatter: "Reviews more than writes.", roast: "Your most-used keyboard shortcut is “approve”.", color: "#B7A8FF" },
+  DMPO: { name: "The Swiss Army Knife", flatter: "Fixes anything, anywhere.", roast: "You’re the reason the bus factor is one.", color: "#FF6A1F" },
+  DMPT: { name: "The Platform Team", flatter: "Makes everyone else faster.", roast: "Nobody knows what you do. Everything breaks when you’re on PTO.", color: "#2BD96B" },
+  NBSO: { name: "The 3AM Founder", flatter: "Builds while the world sleeps.", roast: "Your best ideas arrive at 3 AM. So do your worst commits.", color: "#3D3BFF" },
+  NBST: { name: "The Midnight Shipper", flatter: "Ships at night, with friends.", roast: "Your team’s standup is at 2 AM. On Discord.", color: "#3D3BFF" },
+  NBPO: { name: "The Mad Scientist", flatter: "Experiments in every language.", roast: "Half your repos are named “test2”.", color: "#FF5FA2" },
+  NBPT: { name: "The Chaos Engineer", flatter: "Thrives in the fire.", roast: "You don’t fix prod. You negotiate with it.", color: "#B7A8FF" },
+  NMSO: { name: "The Night Watch", flatter: "Guards one repo through the dark.", roast: "You and the CI runner are on a first-name basis.", color: "#3D3BFF" },
+  NMST: { name: "The On-Call Legend", flatter: "First responder, every time.", roast: "PagerDuty has your number saved as “bestie”.", color: "#FF6A1F" },
+  NMPO: { name: "The Vampire Refactorer", flatter: "Rewrites everything after dark.", roast: "You refactored it four times. It did the same thing four times.", color: "#B7A8FF" },
+  NMPT: { name: "The Incident Commander", flatter: "Calm when prod isn’t.", roast: "“It’s fine.” You, during every outage of 2026.", color: "#FF5FA2" },
+  GHOST: { name: "The Ghost", flatter: "Shipped in private, or touched grass all year.", roast: "Either way: unbothered.", color: "#F7F7F2" },
+  DARK: { name: "Dark Matter Developer", flatter: "Most of your work is private.", roast: "We know you exist only by your gravitational pull.", color: "#3D3BFF" },
+};

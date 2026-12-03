@@ -1,0 +1,34 @@
+query Wrapped($login: String!, $from: DateTime!, $to: DateTime!) {
+  rateLimit { cost remaining resetAt }
+  user(login: $login) {
+    login name avatarUrl createdAt
+    followers { totalCount }
+    following { totalCount }
+    contributionsCollection(from: $from, to: $to) {
+      startedAt endedAt
+      totalCommitContributions totalIssueContributions totalPullRequestContributions
+      totalPullRequestReviewContributions totalRepositoryContributions
+      restrictedContributionsCount hasAnyRestrictedContributions
+      contributionCalendar { totalContributions colors
+        weeks { contributionDays { date weekday contributionCount contributionLevel color } } }
+      commitContributionsByRepository(maxRepositories: 100) {
+        contributions { totalCount }
+        repository { nameWithOwner isPrivate isFork stargazerCount primaryLanguage { name color }
+          languages(first: 5, orderBy: {field: SIZE, direction: DESC}) { edges { size node { name color } } } }
+      }
+      pullRequestContributionsByRepository(maxRepositories: 25) { contributions { totalCount } repository { nameWithOwner } }
+      pullRequestReviewContributionsByRepository(maxRepositories: 25) { contributions { totalCount } repository { nameWithOwner } }
+      pullRequestContributions(first: 100) { totalCount nodes { occurredAt pullRequest { merged mergedAt additions deletions repository { nameWithOwner } } } }
+      issueContributions(first: 100) { totalCount nodes { occurredAt issue { state closedAt } } }
+      repositoryContributions(first: 100) { totalCount nodes { occurredAt repository { nameWithOwner stargazerCount primaryLanguage { name } } } }
+      firstIssueContribution { __typename }
+      firstPullRequestContribution { __typename }
+      popularPullRequestContribution { pullRequest { title url repository { nameWithOwner } } }
+    }
+    repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, orderBy: {field: STARGAZERS, direction: DESC}) {
+      totalCount
+      nodes { nameWithOwner createdAt stargazerCount forkCount pushedAt primaryLanguage { name color } }
+    }
+    gists(first: 100, privacy: PUBLIC, orderBy: {field: CREATED_AT, direction: DESC}) { totalCount nodes { createdAt } }
+  }
+}
