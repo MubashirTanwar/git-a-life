@@ -39,6 +39,16 @@ pnpm lint
 
 Several tokens can be comma-separated in `GITHUB_TOKEN`. They are pooled, which raises the commit-search rate limit.
 
+## Deploy (Vercel + Neon)
+
+1. Add the Neon integration in Vercel. It sets `DATABASE_URL` (pooled) and `DATABASE_URL_UNPOOLED` (direct).
+2. Set `GITHUB_TOKEN`, `NEXT_PUBLIC_SITE_URL` (your domain) and `IP_SALT` in the Vercel project env.
+3. Apply migrations once: `DATABASE_URL=<direct url> pnpm db:migrate`.
+
+Queries go through the pooled URL with prepared statements off. The per-user advisory lock uses the direct URL, because session locks don't survive PgBouncer.
+
+`pnpm db:sync-prod` copies wraps computed locally into production. It upserts, so it's safe to re-run, and newer rows win.
+
 ## Layout
 
 | Path | What |

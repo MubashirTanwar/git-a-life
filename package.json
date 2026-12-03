@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "db:up": "docker compose up -d",
     "db:migrate": "drizzle-kit migrate",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "db:sync-prod": "bash scripts/sync-to-prod.sh"
   },
   "dependencies": {
     "drizzle-orm": "0.45.4",

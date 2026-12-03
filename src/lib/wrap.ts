@@ -1,7 +1,7 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { and, eq, gt, sql as dsql } from "drizzle-orm";
-import { db, sql, schema } from "@/lib/db";
+import { db, lockSql, sql, schema } from "@/lib/db";
 import { fetchUser, GitHubError } from "@/lib/github/fetch";
 import { computeStats } from "@/lib/stats/compute";
 import type { WrapStats } from "@/lib/stats/types";
@@ -52,7 +52,7 @@ export async function ensureWrap(login: string, ip: string, opts: { force?: bool
   if (n >= NEW_WRAPS_PER_IP_PER_HOUR && !existing) return { status: "ratelimited", message: "Easy there. Too many new wraps from your network this hour. Try again soon." };
 
   // One worker per login. pg_try_advisory_lock is session-scoped, so hold a dedicated connection.
-  const reserved = await sql.reserve();
+  const reserved = await lockSql.reserve();
   try {
     const [{ locked }] = await reserved<{ locked: boolean }[]>`select pg_try_advisory_lock(hashtext(${loginLc + ":" + YEAR})) as locked`;
     if (!locked) return { status: "running", phase: existing?.phase ?? "fetch" };
