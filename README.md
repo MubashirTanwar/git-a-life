@@ -1,4 +1,4 @@
-# Git-a-Life
+# Git a Life
 
 **Your 2026 on GitHub, roasted with love.** A Spotify-Wrapped-style story of a developer's year, built from public GitHub data. No login, no signup: type a username and get the story.
 

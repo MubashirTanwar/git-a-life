@@ -204,7 +204,7 @@ export function buildDeck(s: WrapStats, x: DeckExtras): Card[] {
   }
 
   if (x.percentile) {
-    add({ id: "percentile", kind: "percentile", name: "Best percentile", bg: C.volt, fg: C.ink, dur: 7000, kicker: "Out of everyone on Git-a-Life", big: `Top ${x.percentile.top}%`, title: x.percentile.label + ".",
+    add({ id: "percentile", kind: "percentile", name: "Best percentile", bg: C.volt, fg: C.ink, dur: 7000, kicker: "Out of everyone on Git a Life", big: `Top ${x.percentile.top}%`, title: x.percentile.label + ".",
       line: x.percentile.label === "night owls" ? "Sleep is a social construct. You deconstructed it." : "Frame it. Put it on LinkedIn. We won’t judge.",
       spicy: x.percentile.label === "night owls" ? `Top ${x.percentile.top}% night owls. Your melatonin has filed a missing-person report.` : `Top ${x.percentile.top}%. The other ${100 - x.percentile.top}% are fine, actually. Calm down.`,
       receipt: `Your best ranking across ${fmt(x.percentile.pool)} wrapped devs. We always show the stat you rank best on.`, ghost: `${x.percentile.top}%`, stamp: `top ${x.percentile.top}% · ${x.percentile.label} · ` });
@@ -279,9 +279,9 @@ export function shareLine(card: Card, s: WrapStats): string {
     prs: `${fmt(s.prs.merged)} PRs merged and ${fmt(s.prs.reviews)} reviews in 2026.`,
     danger: `I shipped on Friday after 3 PM in 2026. Many times. No regrets.`,
     titles: s.titles.length ? `${s.titles.length} titles unlocked in 2026, including “${TITLE_BY_ID[s.titles[0]].name}”.` : null,
-    twin: "Git-a-Life found my code twin.",
+    twin: "Git a Life found my code twin.",
     percentile: null, local: null,
-    prophecy: "Git-a-Life predicted my 2027. I’m scared.",
+    prophecy: "Git a Life predicted my 2027. I’m scared.",
     quiz: null, build: null, ticker: null,
   };
   const archetype = `I’m ${s.archetype.name} on GitHub in 2026. What are you?`;

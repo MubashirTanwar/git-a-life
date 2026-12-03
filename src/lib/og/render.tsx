@@ -53,7 +53,7 @@ export async function renderCard(opts: { s: WrapStats; x: DeckExtras; cardId: st
 
   const header = (
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontFamily: "Unbounded", fontSize: 34 * (format === "story" ? 1 : 0.8) }}>
-      <span>git-a-life</span>
+      <span>git a life</span>
       <span style={{ display: "flex", gap: 16, alignItems: "center" }}>
         {spicy && <span style={{ fontFamily: "Inter", fontWeight: 700, fontSize: 24, background: "#FF5FA2", color: "#0E0E10", padding: "8px 18px", borderRadius: 99 }}>roast mode</span>}
         2026

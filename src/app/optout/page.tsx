@@ -3,15 +3,15 @@ import Link from "next/link";
 import { OPTOUT_GIST_FILE } from "@/lib/github/fetch";
 import OptoutForm from "./OptoutForm";
 
-export const metadata: Metadata = { title: "Opt out · Git-a-Life", description: "Remove your Git-a-Life page and stop anyone from generating one." };
+export const metadata: Metadata = { title: "Opt out · Git a Life", description: "Remove your Git a Life page and stop anyone from generating one." };
 
 export default function Page() {
   return (
     <main className="min-h-svh bg-ink text-paper">
       <div className="mx-auto flex max-w-2xl flex-col gap-8 px-6 py-12">
-        <Link href="/" className="font-display text-sm">git-a-life · 2026</Link>
+        <Link href="/" className="font-display text-sm">git a life · 2026</Link>
         <h1 className="font-display text-4xl leading-tight sm:text-5xl">Not feeling roasted? <span className="text-blush">Fair.</span></h1>
-        <p className="text-lg text-paper/80">Git-a-Life only reads public GitHub data, but it’s your name on the page. Opting out deletes your wrap, removes you from comparisons and code-twin matches, and blocks anyone from generating it again.</p>
+        <p className="text-lg text-paper/80">Git a Life only reads public GitHub data, but it’s your name on the page. Opting out deletes your wrap, removes you from comparisons and code-twin matches, and blocks anyone from generating it again.</p>
         <ol className="flex flex-col gap-4">
           <li className="rounded-2xl bg-white/5 p-5">
             <div className="font-display">1. Create a public gist</div>

@@ -39,7 +39,7 @@ export type EnsureResult =
 /** Compute (or reuse) a wrap. Safe to call concurrently: a per-login advisory lock prevents duplicate work. */
 export async function ensureWrap(login: string, ip: string, opts: { force?: boolean; ref?: string | null } = {}): Promise<EnsureResult> {
   if (!validLogin(login)) return { status: "notfound", message: "That isn’t a valid GitHub username." };
-  if (await isOptedOut(login)) return { status: "optout", message: "This developer has opted out of Git-a-Life." };
+  if (await isOptedOut(login)) return { status: "optout", message: "This developer has opted out of Git a Life." };
   const loginLc = login.toLowerCase();
   const existing = await getWrap(login);
   if (!opts.force && isFresh(existing)) return { status: "ready" };

@@ -50,7 +50,7 @@ export default function Builder({ login }: { login: string }) {
   const idx = Math.max(0, STEPS.findIndex((s) => s.phase === phase));
   return (
     <div className="phone">
-      <div className="brand"><span>git-a-life</span><span>2026</span></div>
+      <div className="brand"><span>git a life</span><span>2026</span></div>
       <section className="card on term go" style={{ background: "#0B0B0D", color: "#fff" }}>
         <pre>
           <div className="line v">▶ git-a-life / build-2026 · @{login}</div>

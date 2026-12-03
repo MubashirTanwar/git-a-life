@@ -35,7 +35,7 @@ async function Wrap({ params }: { params: Promise<{ login: string }> }) {
   const { login } = await params;
   if (!validLogin(login)) notFound();
   if (await isOptedOut(login)) {
-    return <p className="font-display text-2xl p-8 text-center">@{login} has opted out of Git-a-Life.</p>;
+    return <p className="font-display text-2xl p-8 text-center">@{login} has opted out of Git a Life.</p>;
   }
   const row = await getWrap(login);
   if (!row || !row.stats || (!isFresh(row) && row.status !== "ready")) return <Builder login={login} />;

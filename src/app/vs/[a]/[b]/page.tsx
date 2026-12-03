@@ -43,7 +43,7 @@ async function Versus({ params }: { params: Promise<{ a: string; b: string }> })
   if (!validLogin(a) || !validLogin(b) || a.toLowerCase() === b.toLowerCase()) notFound();
   const [x, y] = [a.toLowerCase(), b.toLowerCase()].sort();
   if (x !== a || y !== b) redirect(`/vs/${x}/${y}`);
-  for (const l of [a, b]) if (await isOptedOut(l)) return <p className="p-10 font-display text-xl">@{l} has opted out of Git-a-Life.</p>;
+  for (const l of [a, b]) if (await isOptedOut(l)) return <p className="p-10 font-display text-xl">@{l} has opted out of Git a Life.</p>;
 
   const [ra, rb] = await Promise.all([getWrap(a), getWrap(b)]);
   for (const [l, r] of [[a, ra], [b, rb]] as const) {
@@ -78,7 +78,7 @@ async function Versus({ params }: { params: Promise<{ a: string; b: string }> })
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-8 px-5 py-10">
-      <Link href="/" className="font-display text-sm">git-a-life · 2026</Link>
+      <Link href="/" className="font-display text-sm">git a life · 2026</Link>
       <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4">
         <Side s={A} align="left" />
         <div className="font-display text-3xl text-volt sm:text-6xl">VS</div>
@@ -110,7 +110,7 @@ async function Versus({ params }: { params: Promise<{ a: string; b: string }> })
         </div>
       )}
       <div className="flex flex-wrap gap-3">
-        <a className="rounded-full bg-white px-5 py-3 font-bold text-ink" href={`https://x.com/intent/post?text=${encodeURIComponent(`@${A.user.login} vs @${B.user.login} on Git-a-Life 2026. ${compat !== null ? `${compat}% compatible. ` : ""}Who shipped harder?`)}&url=${encodeURIComponent(`${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/vs/${a}/${b}`)}`} target="_blank" rel="noopener">Post the result on X</a>
+        <a className="rounded-full bg-white px-5 py-3 font-bold text-ink" href={`https://x.com/intent/post?text=${encodeURIComponent(`@${A.user.login} vs @${B.user.login} on Git a Life 2026. ${compat !== null ? `${compat}% compatible. ` : ""}Who shipped harder?`)}&url=${encodeURIComponent(`${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/vs/${a}/${b}`)}`} target="_blank" rel="noopener">Post the result on X</a>
         <a className="rounded-full border border-white/20 px-5 py-3" href={`/u/${A.user.login}`}>@{A.user.login}’s wrap</a>
         <a className="rounded-full border border-white/20 px-5 py-3" href={`/u/${B.user.login}`}>@{B.user.login}’s wrap</a>
       </div>

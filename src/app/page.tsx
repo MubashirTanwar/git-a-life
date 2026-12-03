@@ -12,7 +12,7 @@ export default function Home() {
       <BackdropGrid />
       <div className="relative mx-auto flex min-h-svh max-w-6xl flex-col px-5 py-8 sm:px-8">
         <header className="flex items-center justify-between font-display text-sm">
-          <span>git-a-life</span>
+          <span>git a life</span>
           <span className="text-muted">2026 edition</span>
         </header>
         <section className="flex flex-1 flex-col justify-center gap-8 py-16">

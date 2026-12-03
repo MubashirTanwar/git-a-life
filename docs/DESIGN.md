@@ -1,4 +1,4 @@
-# Git-a-Life 2026 — Product & Design Spec
+# Git a Life 2026 — Product & Design Spec
 
 > Your 2026 as a developer, roasted with love.
 > Type a GitHub username → a 90-second animated story → Instagram-ready cards → challenge a friend.
@@ -89,7 +89,7 @@ Flat colour plus big type is the base. These layers make each card feel printed,
 | **Rubber stamps** | Circular stamps spinning slowly: `PEAK DAY`, `UNC CERTIFIED`, `YOU'RE ABSOLUTELY RIGHT`, `LOCAL LEGEND · LAHORE` | SVG `textPath` on a circle, 16 s rotation, top-right. Only on cards whose top-right is empty. |
 | **Contribution confetti** | On the archetype flip and the titles card, the green grid squares burst out and fall | 56 squares animated with the Web Animations API, removed after 2.6 s; off under reduced motion. |
 | **3D tilt** | The trading card and archetype card tilt toward the pointer (desktop) and gyroscope (mobile, v1.1) | CSS vars `--rx/--ry` set on pointermove; `perspective(900px)`. |
-| **Brand lockup** | `git-a-life · 2026` in the top corners with `mix-blend-mode: difference`, so it automatically contrasts with every card colour | — |
+| **Brand lockup** | `git a life · 2026` in the top corners with `mix-blend-mode: difference`, so it automatically contrasts with every card colour | — |
 | **Roast-mode tag** | A pink `roast mode` pill on every card while roast mode is on, also printed on the share PNG | — |
 
 Rules: decoration never sits under text that matters, nothing animates a blurred or blended element, and everything decorative is `aria-hidden`.
@@ -214,7 +214,7 @@ See §6.
 ### Card 16 — Your best percentile
 Visual: big "Top **{p}%**" with the stat name.
 Rule: compute all percentiles; show the user's best one (Duolingo: always flatter).
-- "Top **3%** night owls on Git-a-Life. Sleep is a social construct."
+- "Top **3%** night owls on Git a Life. Sleep is a social construct."
 
 ### Card 17 — Summary poster + CTAs
 Visual: the poster (the most shared asset): avatar, archetype, 5 key stats, top language, top title, mini contribution grid, URL.
@@ -225,7 +225,7 @@ A shorter, loving story: "You made **{n}** contributions. Each one a masterpiece
 
 ## 5. Archetypes (16)
 
-Four axes, each scored against all Git-a-Life users (percentile split at 50; fixed fallback thresholds until we have 1k users):
+Four axes, each scored against all Git a Life users (percentile split at 50; fixed fallback thresholds until we have 1k users):
 
 | Axis | Pole A | Pole B | Measure |
 |---|---|---|---|
@@ -331,7 +331,7 @@ Rewards loop: earned badges can be shown as a README badge (`/badge/{login}.svg`
   7. **Compatibility %** = 40% language overlap (cosine) + 30% hour-of-day overlap + 30% weekday-shape similarity. Copy: ≥80 "Pair-programming soulmates." / 50–79 "Could share a monorepo. Separate branches." / <50 "Opposites. One writes the bugs, the other finds them."
   8. **Duo name** from both archetypes: "The Midnight Platform Team" + share card.
 - Fairness rule: each person must win at least one battle (choose battles accordingly).
-- "Challenge" button → X intent: "I out-streaked @bob on Git-a-Life 2026 → {url}".
+- "Challenge" button → X intent: "I out-streaked @bob on Git a Life 2026 → {url}".
 - v2: `/team/{a},{b},{c}` up to 10 with group awards ("Most likely to deploy on Friday").
 
 ## 9. Sharing & images
@@ -462,7 +462,7 @@ No PII beyond public profile fields. No emails stored (commit author emails are 
 - **Timeline**: build Dec 3–8 → private beta with ~30 devs Dec 8 → **launch Wed Dec 9**. (Spotify Wrapped dropped Dec 2, the "wrapped" wave is now. Unwrapped 2026 isn't live yet.) Patch the Next.js security release scheduled Dec 15.
 - **Channels**:
   - X: 15-s screen recording of the archetype flip + Card 11 (AI co-author). Quote-tweet everyone who shares.
-  - Show HN: "Show HN: Git-a-Life – your 2026 on GitHub, with correct time zones and AI co-author stats" + a technical first comment (commit-search offsets, star-history API change, Satori cards).
+  - Show HN: "Show HN: Git a Life – your 2026 on GitHub, with correct time zones and AI co-author stats" + a technical first comment (commit-search offsets, star-history API change, Satori cards).
   - Product Hunt 12:01 AM PT (same day or Sat Dec 12).
   - Reddit: r/github, r/SideProject, language subs ("Rustaceans, what's your archetype?"); r/webdev only on Showoff Saturday.
   - LinkedIn: the poster card + "Senior Engineer™" archetype is made for LinkedIn.
@@ -519,7 +519,7 @@ Goal: every wrap should create **≥1 new wrap** (k-factor > 1). Each mechanic b
 | 14 | **Org Wrapped** `/org/{org}` | A company's year: top languages, AI %, night owls, archetype mix, most-reviewed repo, "MVP reviewer". Companies' brand and DevRel accounts repost it, which reaches thousands of employees. Built from public members + public repos only. |
 | 15 | **Repo Wrapped** `/r/{owner}/{repo}` | Maintainer view: commits, contributors, top contributors card *"Thank you to these 12 humans (and 3 bots)"*, AI co-author %, star growth chart. Maintainers post it and tag contributors: one share = many tags. |
 | 16 | **README card** `/card/{login}.svg` | Copy-paste markdown (archetype + 3 stats + titles). Lives in profile READMEs all year, so each one is a permanent ad. Style matches GitHub light/dark (`prefers-color-scheme` inside the SVG). |
-| 17 | **State of Git-a-Life** `/stats` | Live aggregate: devs wrapped, most common archetype, global AI co-author %, night-owl capital city, most-roasted commit word. Press and newsletter bait (*"31% of commits by 200k devs had an AI co-author"*). Updated hourly from the percentile view. |
+| 17 | **State of Git a Life** `/stats` | Live aggregate: devs wrapped, most common archetype, global AI co-author %, night-owl capital city, most-roasted commit word. Press and newsletter bait (*"31% of commits by 200k devs had an AI co-author"*). Updated hourly from the percentile view. |
 
 ### 16.4 Launch mechanics (P0)
 - **Pre-wrapped landing wall**: the landing page shows a live wall of recently shared posters (opt-in users only) — social proof plus "oh, I know them".
