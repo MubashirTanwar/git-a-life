@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Year in Git-a-Life Prototype</title>
+<title>Git-a-Life Prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -240,13 +240,13 @@ header p{color:var(--muted);margin:8px 0 0;max-width:62ch}
 <body>
 <div class="wrap">
 <header>
-<h1>Year in Git-a-Life 2026</h1>
+<h1>Git-a-Life 2026</h1>
 <p>Clickable prototype of the story. Tap the right side to go forward and the left side to go back; hold to pause. Every card has Receipts, Roast harder and Share. Sample data for a fictional developer, @sample-dev.</p>
 </header>
 <div class="stage">
 <div class="phone" id="ph" aria-label="Story preview">
 <div class="bars" id="bars"></div>
-<div class="brand"><span>year in git-a-life</span><span>2026</span></div>
+<div class="brand"><span>git-a-life</span><span>2026</span></div>
 <div id="cards"></div>
 <div class="foot"><button class="pill" id="rc" type="button">Receipts</button><button class="pill hot" id="hot" type="button" aria-pressed="false">Roast harder</button><button class="pill sh" id="sh" type="button">Share</button></div>
 <div class="sheet" id="share" role="dialog" aria-modal="false"><b>Share this card</b><div class="opts">
@@ -392,7 +392,7 @@ const C=[
  rc:'Each title has a fixed rule (docs/DESIGN.md §6). Rarity is the share of all wrapped devs who earned it.',
  e:el=>{stag(el);at(900,()=>burst(el))}},
 {n:'Best percentile',note:'Always show your best percentile. Everyone is top-something.',bg:'#D7FF3A',fg:'#0E0E10',dur:7000,
- r:`<p class="k">Out of everyone on Year in Git-a-Life</p><p class="big" style="font-size:24cqw">Top 3%</p><p class="h" style="font-size:7cqw">${words('night owls.')}</p><p class="s fade d3">Sleep is a social construct. You deconstructed it.</p>`,
+ r:`<p class="k">Out of everyone on Git-a-Life</p><p class="big" style="font-size:24cqw">Top 3%</p><p class="h" style="font-size:7cqw">${words('night owls.')}</p><p class="s fade d3">Sleep is a social construct. You deconstructed it.</p>`,
  rc:'We work out where you rank on each stat and show the one you rank best on.',
  e:el=>stag(el)},
 {n:'Code twin',note:'Your nearest match among devs who opted in. Seeing them pulls them in.',bg:'#3D3BFF',fg:'#fff',dur:8500,

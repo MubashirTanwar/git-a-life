@@ -114,7 +114,7 @@ export default function Story({ stats: s, extras, site }: Props) {
       onPointerUp={onUp}
       onPointerLeave={() => { if (hold.current.t) clearTimeout(hold.current.t); if (hold.current.held) { hold.current.held = false; setPaused(false); } }}
       onPointerMove={onMove}
-      aria-label={`Year in Git-a-Life story for ${s.user.login}`}
+      aria-label={`Git-a-Life story for ${s.user.login}`}
     >
       <div className="bars">
         {deck.map((c, i) => (
@@ -123,7 +123,7 @@ export default function Story({ stats: s, extras, site }: Props) {
           </div>
         ))}
       </div>
-      <div className="brand" style={{ color: card.fg }}><span>year in git-a-life</span><span>@{s.user.login}</span></div>
+      <div className="brand" style={{ color: card.fg }}><span>git-a-life</span><span>@{s.user.login}</span></div>
       <div>
         {prev !== null && prev !== cur && <CardView key={`p${prev}`} card={deck[prev]} s={s} x={extras} spicy={spicy} on login={s.user.login} />}
         <CardView key={`c${cur}-${nonce}-${spicy}`} card={card} s={s} x={extras} spicy={spicy} on enter={prev !== null && !RM()} origin={origin} login={s.user.login} site={site} />

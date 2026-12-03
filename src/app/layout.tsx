@@ -10,9 +10,9 @@ const site = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),
-  title: { default: "Year in Git-a-Life 2026: your year on GitHub, roasted with love", template: "%s · Year in Git-a-Life 2026" },
+  title: { default: "Git-a-Life 2026: your year on GitHub, roasted with love", template: "%s · Git-a-Life 2026" },
   description: "Type any GitHub username. Get your 2026 as a developer: archetype, titles, AI co-author %, code twin and Instagram-ready cards. No login.",
-  openGraph: { siteName: "Year in Git-a-Life", type: "website" },
+  openGraph: { siteName: "Git-a-Life", type: "website" },
   twitter: { card: "summary_large_image" },
 };
 
